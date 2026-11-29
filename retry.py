@@ -20,6 +20,7 @@ def workflow_active():
          "--jq", ".state"], capture_output=True, text=True, timeout=30,
     )
     if result.returncode:
+        print("GitHub API error:", result.stderr, flush=True)
         raise RuntimeError("Cannot verify workflow state; no new launch will be attempted.")
     return result.stdout.strip() == "active"
 
