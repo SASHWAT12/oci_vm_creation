@@ -197,6 +197,11 @@ fi
 
 # Retry only clear rejections. A timeout or server error might follow a launch
 # that OCI accepted, so pause those cases instead of risking another VM.
+# Print actual OCI error for diagnosis
+echo "========== RAW OCI ERROR =========="
+cat "$WORK_DIR/launch-error"
+echo "==================================="
+
 if python3 - "$WORK_DIR/launch-error" <<'PY'
 import json, sys
 try:
