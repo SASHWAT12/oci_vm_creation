@@ -11,7 +11,7 @@ on:
       automatic:
         description: 'Automatic continuation requires OCI_PROVISIONING_ENABLED=true.'
         type: boolean
-        default: false
+        default: true
       remaining_attempts:
         description: 'Maximum further attempts across all runs (1-1000).'
         type: number
