@@ -9,9 +9,9 @@ on:
         options: [preflight, launch]
         default: preflight
       automatic:
-        description: 'Automatic continuation requires OCI_PROVISIONING_ENABLED=true.'
+        description: 'Continue automatically in 60-attempt batches until the attempt budget is exhausted.'
         type: boolean
-        default: true
+        default: false
       remaining_attempts:
         description: 'Maximum further attempts across all runs (1-1000).'
         type: number
@@ -31,8 +31,8 @@ concurrency:
 
 jobs:
   provision:
-    # Publishing alone does not enable automatic cloud creation.
-    if: (github.event_name == 'workflow_dispatch' && !inputs.automatic) || vars.OCI_PROVISIONING_ENABLED == 'true'
+    # This workflow only runs when manually dispatched. The automatic input
+    # controls whether capacity retries continue into another run.
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
@@ -75,7 +75,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$OCI_WORKFLOW_FILE/disable"
       - name: Continue capacity retries in a new run
-        if: success() && steps.vm.outputs.continue == 'true' && vars.OCI_PROVISIONING_ENABLED == 'true'
+        if: success() && steps.vm.outputs.continue == 'true' && inputs.automatic
         env:
           GH_TOKEN: ${{ github.token }}
           ATTEMPTS_REMAINING: ${{ steps.vm.outputs.attempts_remaining }}
