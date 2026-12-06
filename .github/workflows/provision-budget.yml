@@ -48,9 +48,9 @@ jobs:
       OCI_REGION: ap-hyderabad-1
       OCI_WORKFLOW_FILE: provision-budget.yml
       VM_DISPLAY_NAME: ${{ vars.VM_DISPLAY_NAME || 'oplify-agent' }}
-      VM_OCPUS: '1'
-      VM_MEMORY_GB: '6'
-      VM_BOOT_VOLUME_GB: '50'
+      VM_OCPUS: '2'
+      VM_MEMORY_GB: '12'
+      VM_BOOT_VOLUME_GB: '200'
       PROVISION_MODE: ${{ inputs.mode }}
       REMAINING_ATTEMPTS: ${{ inputs.remaining_attempts }}
       RETRY_WINDOW_ATTEMPTS: ${{ inputs.attempts_per_run }}
